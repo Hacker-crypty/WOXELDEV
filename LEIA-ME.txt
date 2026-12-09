@@ -1,0 +1,24 @@
+WOXEL DEV — Site institucional
+==============================
+
+ESTRUTURA
+  index.html        Página única (todas as seções)
+  css/style.css     Estilos (cores e fontes nas variáveis do início do arquivo)
+  js/config.js      >>> CONTATOS OFICIAIS: edite aqui <<<
+  js/main.js        Menu, rolagem, link ativo e contatos
+  js/logo3d.js      Logo em 3D do topo (girar arrastando ou com as setas;
+                    duplo clique volta à posição original). Peças e cores
+                    ficam no início do arquivo.
+  assets/logo.png   Logo oficial sem fundo (cabeçalho e rodapé)
+  assets/favicon.png Ícone da aba do navegador
+  assets/logo.jpeg  Arquivo original da logo (não é usado no site)
+
+CONTATOS
+  Abra js/config.js e preencha whatsapp (só números, com 55 + DDD),
+  instagram (usuário sem @) e email. Campos vazios aparecem como "Em breve".
+
+PUBLICAÇÃO
+  Envie todos os arquivos e pastas para a raiz (public_html, www) da hospedagem.
+  Não precisa de servidor especial nem de instalação.
+  Depois de publicar, em index.html descomente a tag <link rel="canonical">
+  e coloque o domínio oficial.
