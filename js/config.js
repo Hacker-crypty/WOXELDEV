@@ -13,7 +13,7 @@
    ========================================================= */
 
 window.WOXEL_CONTATOS = {
-  whatsapp: "5567998756445",
+  whatsapp: "5567996829595",
   instagram: "woxeldev",
   email: "woxeldev@gmail.com",
   mensagemWhatsApp: "Olá! Gostaria de solicitar um orçamento com a WOXEL DEV."
