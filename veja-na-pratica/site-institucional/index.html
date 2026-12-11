@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-demo="Site institucional">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vale Moura Advocacia — Site institucional (demonstração WOXEL DEV)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Modelo demonstrativo de site institucional criado pela WOXEL DEV. Marca fictícia.">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/600.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <style>
+    /* Marca fictícia "Vale Moura Advocacia": verde-floresta, latão, branco */
+    :root {
+      --verde: #18362D; --verde-2: #24503F; --latao: #B08D57; --latao-claro: #E9DCC4;
+      --papel: #FFFFFF; --pedra: #F3F4F2; --texto: #1F2623; --suave: #5E6762; --linha: #DDE1DE;
+      --serif: "Libre Caslon Text", Georgia, serif; --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--papel); color: var(--texto); font: 400 18px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible { outline: 3px solid var(--latao); outline-offset: 2px; }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; color: var(--verde); }
+    .wrap { width: min(100% - 32px, 1140px); margin-inline: auto; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 24px; border: 1.5px solid var(--latao); background: var(--latao); color: #fff; font-weight: 600; cursor: pointer; border-radius: 2px; }
+    .btn:hover { background: #9A7A48; }
+    .btn-vazio { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+    .btn-vazio:hover { background: rgba(255,255,255,.08); }
+
+    /* Cabeçalho */
+    .cab { position: sticky; top: var(--demo-bar); z-index: 20; background: var(--verde); }
+    .cab-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 20px; }
+    .marca { display: flex; align-items: center; gap: 12px; color: #fff; }
+    .marca svg { width: 34px; height: 34px; }
+    .marca strong { display: block; font: 700 19px/1.1 var(--serif); letter-spacing: .01em; }
+    .marca small { display: block; font-size: 13px; color: var(--latao-claro); letter-spacing: .04em; }
+    .menu { display: flex; gap: 28px; }
+    .menu button { border: 0; background: none; color: #d4ded9; cursor: pointer; padding: 8px 0; font-weight: 600; font-size: 16px; }
+    .menu button:hover { color: #fff; }
+
+    /* Hero */
+    .hero { background: var(--verde); color: #fff; position: relative; overflow: hidden; }
+    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: center; padding: 64px 0 80px; }
+    .hero h1 { color: #fff; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.12; text-wrap: balance; }
+    .hero p { margin: 22px 0 0; max-width: 50ch; color: #c9d6d0; font-size: 19px; }
+    .hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .colunata { width: 100%; max-width: 420px; justify-self: end; }
+
+    /* Seções */
+    .sec { padding: clamp(64px, 8vw, 110px) 0; }
+    .sec-cab { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: end; margin-bottom: 48px; }
+    .sec-cab h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; }
+    .sec-cab p { margin: 0; color: var(--suave); max-width: 54ch; }
+
+    .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); border-left: 1px solid var(--linha); }
+    .areas li { padding: 30px 28px 34px; border-right: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+    .areas svg { width: 40px; height: 40px; fill: none; stroke: var(--latao); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .areas h3 { margin-top: 18px; font-size: 22px; }
+    .areas p { margin: 8px 0 0; color: var(--suave); font-size: 17px; }
+
+    .processo-sec { background: var(--pedra); }
+    .processo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+    .processo li { counter-increment: p; position: relative; padding-top: 58px; }
+    .processo li::before { content: counter(p); position: absolute; top: 0; left: 0; width: 42px; height: 42px; display: grid; place-items: center; border: 1.5px solid var(--latao); border-radius: 50%; font: 700 17px/1 var(--serif); color: var(--latao); background: var(--papel); }
+    .processo li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 52px; right: -14px; height: 1px; background: var(--latao-claro); }
+    .processo h3 { font-size: 21px; }
+    .processo p { margin: 8px 0 0; color: var(--suave); font-size: 17px; }
+
+    .sobre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+    .sobre-arte { aspect-ratio: 4 / 3; background: var(--verde); display: grid; place-items: center; position: relative; }
+    .sobre-arte::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(176,141,87,.6); }
+    .sobre-arte svg { width: 46%; }
+    .sobre p { color: var(--suave); }
+    .equipe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
+    .pessoa { display: flex; align-items: center; gap: 16px; padding: 20px; border: 1px solid var(--linha); }
+    .iniciais { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--latao-claro); color: var(--verde); display: grid; place-items: center; font: 700 20px/1 var(--serif); }
+    .pessoa strong { display: block; color: var(--verde); }
+    .pessoa span { color: var(--suave); font-size: 16px; }
+
+    .contato-sec { background: var(--verde); color: #d4ded9; }
+    .contato { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; }
+    .contato h2 { color: #fff; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; }
+    .dados { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+    .dados strong { display: block; color: var(--latao-claro); font-weight: 600; }
+    .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 30px; background: var(--papel); color: var(--texto); }
+    .form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+    .form .cheio { grid-column: 1 / -1; }
+    .form input, .form select, .form textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #cfd5d1; border-radius: 2px; font-size: 16px; background: #fff; color: var(--texto); }
+    .form textarea { min-height: 120px; resize: vertical; }
+    .form small { color: var(--suave); font-weight: 400; }
+
+    footer { padding: 28px 0 40px; font-size: 15px; color: var(--suave); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; }
+
+    @media (max-width: 900px) {
+      .menu { display: none; }
+      .hero-inner, .sec-cab, .sobre, .contato { grid-template-columns: 1fr; }
+      .colunata { justify-self: start; max-width: 300px; }
+      .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .processo { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+      .processo li::after { display: none; }
+      .equipe { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .areas, .processo, .form { grid-template-columns: 1fr; }
+      .form { padding: 22px; }
+      .marca small { display: none; }
+      .hero-acoes .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cab">
+    <div class="wrap cab-inner">
+      <div class="marca">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l13 7H4z" fill="#B08D57"/><g fill="#E9DCC4"><rect x="7" y="12" width="3" height="14"/><rect x="15.5" y="12" width="3" height="14"/><rect x="24" y="12" width="3" height="14"/></g><rect x="4" y="27" width="26" height="3" fill="#B08D57"/></svg>
+        <div><strong>Vale Moura</strong><small>Advocacia</small></div>
+      </div>
+      <nav class="menu" aria-label="Seções">
+        <button type="button" data-ir="atuacao">Atuação</button>
+        <button type="button" data-ir="como">Como trabalhamos</button>
+        <button type="button" data-ir="escritorio">O escritório</button>
+        <button type="button" data-ir="contato">Contato</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <h1>Orientação jurídica clara, para decisões seguras.</h1>
+        <p>Atendemos pessoas e empresas com escuta atenta, explicação sem juridiquês e acompanhamento próximo em cada etapa do caso.</p>
+        <div class="hero-acoes">
+          <button class="btn" type="button" data-ir="contato">Agendar uma conversa</button>
+          <button class="btn btn-vazio" type="button" data-ir="atuacao">Áreas de atuação</button>
+        </div>
+      </div>
+      <svg class="colunata" viewBox="0 0 400 320" aria-hidden="true">
+        <path d="M200 20l170 70H30z" fill="none" stroke="#B08D57" stroke-width="2"/>
+        <path d="M200 44l112 46H88z" fill="#B08D57" opacity=".18"/>
+        <rect x="30" y="96" width="340" height="10" fill="#B08D57" opacity=".8"/>
+        <g fill="none" stroke="#E9DCC4" stroke-width="1.6" opacity=".9">
+          <rect x="56" y="116" width="34" height="160"/><rect x="128" y="116" width="34" height="160"/><rect x="238" y="116" width="34" height="160"/><rect x="310" y="116" width="34" height="160"/>
+          <path d="M66 124v144M80 124v144M138 124v144M152 124v144M248 124v144M262 124v144M320 124v144M334 124v144" opacity=".5"/>
+        </g>
+        <rect x="183" y="150" width="34" height="126" fill="#24503F"/>
+        <rect x="20" y="284" width="360" height="10" fill="#B08D57" opacity=".8"/><rect x="6" y="300" width="388" height="10" fill="#B08D57" opacity=".5"/>
+      </svg>
+    </div>
+  </section>
+
+  <main>
+    <section class="sec" id="atuacao" aria-labelledby="t-at">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 id="t-at">Áreas de atuação</h2>
+          <p>Cada área conta com profissionais dedicados. No primeiro contato, indicamos quem acompanha o seu caso.</p>
+        </div>
+        <ul class="areas">
+          <li><svg viewBox="0 0 40 40"><path d="M6 34h28M10 34V16M20 34V16M30 34V16M4 14l16-9 16 9z"/></svg><h3>Empresarial</h3><p>Contratos, abertura de empresas, sociedades e consultoria preventiva.</p></li>
+          <li><svg viewBox="0 0 40 40"><path d="M8 30l6-14 6 14M14 30h0M26 10l6 20M20 6v28M8 30a6 3 0 0 0 12 0M22 30a6 3 0 0 0 12 0M10 10h20"/></svg><h3>Trabalhista</h3><p>Assessoria a empresas e defesa de direitos de trabalhadores.</p></li>
+          <li><svg viewBox="0 0 40 40"><path d="M6 18l14-11 14 11v16H6z"/><path d="M16 34V24h8v10"/></svg><h3>Imobiliário</h3><p>Compra e venda, locação, usucapião e regularização de imóveis.</p></li>
+          <li><svg viewBox="0 0 40 40"><circle cx="14" cy="14" r="5"/><circle cx="27" cy="16" r="4"/><path d="M5 32c1-7 5-10 9-10s8 3 9 10M21 32c1-5 3-8 6-8s5 3 6 8"/></svg><h3>Família e sucessões</h3><p>Divórcio, guarda, pensão, inventário e planejamento sucessório.</p></li>
+          <li><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="2"/><path d="M13 14h14M13 20h14M13 26h8"/></svg><h3>Tributário</h3><p>Planejamento tributário e defesa em processos fiscais.</p></li>
+          <li><svg viewBox="0 0 40 40"><path d="M20 5l13 5v9c0 8-5 13-13 16C12 32 7 27 7 19v-9z"/><path d="M14 20l4 4 8-9"/></svg><h3>Consumidor</h3><p>Orientação e defesa em conflitos com empresas e fornecedores.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec processo-sec" id="como" aria-labelledby="t-como">
+      <div class="wrap">
+        <div class="sec-cab"><h2 id="t-como">Como trabalhamos</h2><p>Do primeiro contato ao encerramento do caso, você sabe em que etapa está.</p></div>
+        <ol class="processo">
+          <li><h3>Primeira conversa</h3><p>Entendemos sua situação e o que você espera resolver.</p></li>
+          <li><h3>Análise</h3><p>Estudamos documentos e caminhos possíveis, com prazos e custos.</p></li>
+          <li><h3>Estratégia</h3><p>Apresentamos a proposta e decidimos juntos o próximo passo.</p></li>
+          <li><h3>Acompanhamento</h3><p>Você recebe atualizações a cada movimentação importante.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="escritorio" aria-labelledby="t-esc">
+      <div class="wrap">
+        <div class="sobre">
+          <div class="sobre-arte" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 8l38 16H12z" fill="#B08D57"/><g fill="#E9DCC4"><rect x="20" y="30" width="8" height="46"/><rect x="46" y="30" width="8" height="46"/><rect x="72" y="30" width="8" height="46"/></g><rect x="10" y="80" width="80" height="8" fill="#B08D57"/></svg></div>
+          <div>
+            <h2 id="t-esc" style="font-size:clamp(30px,3.4vw,42px);line-height:1.15">O escritório</h2>
+            <p>Este é o espaço para contar a história da empresa: como começou, o que a diferencia e como ela atende seus clientes. No site da sua empresa, entram aqui textos e fotos reais do seu espaço e da sua equipe.</p>
+            <p>Vale Moura Advocacia é um escritório fictício, criado para mostrar como fica um site institucional completo.</p>
+          </div>
+        </div>
+        <div class="equipe">
+          <div class="pessoa"><span class="iniciais">AV</span><div><strong>Ana Vale</strong><span>Sócia, área empresarial</span></div></div>
+          <div class="pessoa"><span class="iniciais">RM</span><div><strong>Rafael Moura</strong><span>Sócio, área trabalhista</span></div></div>
+          <div class="pessoa"><span class="iniciais">CS</span><div><strong>Camila Souza</strong><span>Advogada, família e sucessões</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contato-sec" id="contato" aria-labelledby="t-cont">
+      <div class="wrap contato">
+        <div>
+          <h2 id="t-cont">Vamos conversar sobre o seu caso</h2>
+          <p>Preencha o formulário e retornamos em até um dia útil.</p>
+          <ul class="dados">
+            <li><strong>Endereço</strong>Aqui entra o endereço do escritório</li>
+            <li><strong>Atendimento</strong>Segunda a sexta, das 8h às 18h</li>
+            <li><strong>Telefone e WhatsApp</strong>Aqui entram os números oficiais</li>
+          </ul>
+        </div>
+        <form class="form" data-aviso-titulo="Mensagem de demonstração" data-aviso="Nenhuma mensagem foi enviada. No site da sua empresa, este formulário chega no seu e-mail ou WhatsApp com os dados organizados.">
+          <label>Nome<input type="text" required autocomplete="name"></label>
+          <label>Telefone<input type="tel" required autocomplete="tel" placeholder="(00) 00000-0000"></label>
+          <label class="cheio">E-mail<input type="email" autocomplete="email"></label>
+          <label class="cheio">Área do seu caso
+            <select><option>Empresarial</option><option>Trabalhista</option><option>Imobiliário</option><option>Família e sucessões</option><option>Tributário</option><option>Consumidor</option><option>Não sei ainda</option></select></label>
+          <label class="cheio">Conte rapidamente sua situação <textarea></textarea><small>Não inclua documentos ou dados sensíveis aqui.</small></label>
+          <div class="cheio"><button class="btn" type="submit" style="width:100%">Enviar mensagem</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>Vale Moura Advocacia é um escritório fictício, criado pela WOXEL DEV para demonstração.</span><span>OAB fictícia, apenas ilustrativa</span></div></footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../assets/demo.js"></script>
+  <script>
+  {
+    const offset = () => document.querySelector(".cab").offsetHeight + (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--demo-bar")) || 0);
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-ir]"); if (!b) return;
+      const alvo = document.getElementById(b.dataset.ir);
+      window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - offset() + 1, behavior: "smooth" });
+    });
+  }
+  </script>
+</body>
+</html>

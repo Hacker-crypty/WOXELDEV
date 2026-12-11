@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-demo="Catálogo digital">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ramo Cerâmica — Catálogo digital (demonstração WOXEL DEV)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Modelo demonstrativo de catálogo digital criado pela WOXEL DEV. Marca fictícia.">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-serif-display@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/600.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <style>
+    /* Marca fictícia "Ramo Cerâmica": azul cobalto de azulejo, rosa argila, branco */
+    :root {
+      --cobalto: #1F3A93; --cobalto-esc: #142766; --argila: #E9B8A4; --argila-clara: #F8E6DE;
+      --papel: #FFFFFF; --fundo: #F5F6FA; --texto: #24283B; --suave: #646a82; --linha: #e3e6ef;
+      --serif: "DM Serif Display", Georgia, serif; --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fundo); color: var(--texto); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; }
+    :focus-visible { outline: 3px solid var(--argila); outline-offset: 2px; }
+    .wrap { width: min(100% - 32px, 1160px); margin-inline: auto; }
+
+    /* Topo */
+    .topo { background: var(--papel); border-bottom: 1px solid var(--linha); position: sticky; top: var(--demo-bar); z-index: 20; }
+    .topo-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .marca { display: flex; align-items: center; gap: 10px; font: 400 26px/1 var(--serif); color: var(--cobalto); text-decoration: none; }
+    .marca svg { width: 30px; height: 30px; }
+    .btn-lista { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--cobalto); border-radius: 999px; background: transparent; color: var(--cobalto); font-weight: 600; cursor: pointer; }
+    .btn-lista b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--cobalto); color: #fff; font-size: 12px; }
+
+    /* Faixa de abertura com padrão de azulejo */
+    .abertura { background: var(--cobalto); color: #fff; overflow: hidden; position: relative; }
+    .abertura::before { content: ""; position: absolute; inset: 0; opacity: .07;
+      background-image: radial-gradient(circle at 50% 50%, transparent 9px, #fff 10px, #fff 11px, transparent 12px),
+                        linear-gradient(45deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%);
+      background-size: 44px 44px; }
+    .abertura-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 32px; align-items: center; padding: 48px 0; }
+    .abertura h1 { margin: 0; font: 400 clamp(36px, 5vw, 56px)/1.05 var(--serif); text-wrap: balance; }
+    .abertura p { margin: 14px 0 0; max-width: 46ch; color: #d6ddf5; font-size: 18px; }
+    .abertura-pecas { display: flex; justify-content: center; gap: 4px; }
+    .abertura-pecas svg { width: 33%; max-width: 140px; filter: drop-shadow(0 18px 18px rgba(0,0,0,.25)); }
+
+    /* Filtros */
+    .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 26px 0 8px; }
+    .busca { flex: 1 1 260px; position: relative; }
+    .busca input { width: 100%; min-height: 48px; padding: 10px 14px 10px 44px; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); font-size: 16px; }
+    .busca svg { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); stroke: var(--suave); fill: none; stroke-width: 2; }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat { min-height: 40px; padding: 6px 16px; border: 1px solid var(--linha); border-radius: 999px; background: var(--papel); color: var(--texto); cursor: pointer; }
+    .cat[aria-pressed="true"] { background: var(--cobalto); border-color: var(--cobalto); color: #fff; }
+    .ordem { min-height: 44px; padding: 6px 12px; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); color: var(--texto); }
+    .resultado { margin: 6px 0 16px; color: var(--suave); font-size: 14px; }
+
+    /* Grade */
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; padding: 0; margin: 0 0 64px; list-style: none; }
+    .prod { background: var(--papel); border: 1px solid var(--linha); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .prod-foto { aspect-ratio: 1 / 1; display: grid; place-items: center; border: 0; padding: 0; cursor: zoom-in; }
+    .prod-foto svg { width: 62%; height: 62%; }
+    .prod-info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .prod-info h3 { margin: 0; font: 400 21px/1.2 var(--serif); }
+    .prod-info .cat-nome { font-size: 13px; color: var(--suave); }
+    .prod-fim { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .preco { font-weight: 600; font-size: 17px; white-space: nowrap; }
+    .add { min-height: 40px; padding: 6px 14px; border: 0; border-radius: 10px; background: var(--argila-clara); color: var(--cobalto-esc); font-weight: 600; cursor: pointer; }
+    .add:hover { background: var(--argila); }
+    .add[data-na-lista="true"] { background: var(--cobalto); color: #fff; }
+    .sem { grid-column: 1 / -1; padding: 50px 0; text-align: center; color: var(--suave); }
+
+    /* Janela de detalhe e lista */
+    .janela { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(20,39,102,.45); }
+    .janela[hidden] { display: none; }
+    .det { width: min(100%, 820px); max-height: calc(100vh - var(--demo-bar) - 32px); margin-top: var(--demo-bar); overflow: auto; display: grid; grid-template-columns: 1fr 1fr; background: var(--papel); border-radius: 20px; }
+    .det-foto { display: grid; place-items: center; min-height: 300px; }
+    .det-foto svg { width: 70%; }
+    .det-txt { padding: 30px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .det-txt h2 { margin: 0; font: 400 32px/1.1 var(--serif); }
+    .det-txt .preco { font-size: 22px; }
+    .esmaltes { display: flex; gap: 10px; }
+    .esmalte { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--linha); cursor: pointer; }
+    .esmalte[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--cobalto); }
+    .det-acoes { display: flex; gap: 10px; margin-top: auto; padding-top: 8px; }
+    .primario { flex: 1; min-height: 50px; border: 0; border-radius: 12px; background: var(--cobalto); color: #fff; font-weight: 600; cursor: pointer; }
+    .primario:hover { background: var(--cobalto-esc); }
+    .fechar { width: 50px; min-height: 50px; border: 1px solid var(--linha); border-radius: 12px; background: #fff; cursor: pointer; font-size: 22px; }
+
+    .lista-box { width: min(100%, 460px); max-height: calc(100vh - var(--demo-bar) - 32px); margin-top: var(--demo-bar); display: flex; flex-direction: column; background: var(--papel); border-radius: 20px; overflow: hidden; }
+    .lista-topo { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--linha); }
+    .lista-topo h2 { margin: 0; font: 400 28px/1 var(--serif); color: var(--cobalto); }
+    .lista-itens { list-style: none; margin: 0; padding: 6px 22px; overflow: auto; flex: 1; }
+    .lista-itens li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+    .lista-itens .mini { width: 52px; height: 52px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+    .lista-itens .mini svg { width: 70%; }
+    .lista-itens .n { flex: 1; }
+    .lista-itens .n small { display: block; color: var(--suave); }
+    .remover { border: 0; background: none; color: var(--suave); cursor: pointer; text-decoration: underline; min-height: 40px; }
+    .lista-fim { padding: 16px 22px 22px; background: var(--fundo); }
+    .lista-fim p { margin: 0 0 12px; display: flex; justify-content: space-between; font-weight: 600; }
+    .lista-fim .primario { width: 100%; }
+
+    footer { padding: 28px 0 40px; border-top: 1px solid var(--linha); background: var(--papel); color: var(--suave); font-size: 14px; text-align: center; }
+
+    @media (max-width: 760px) {
+      .abertura-inner { grid-template-columns: 1fr; padding: 34px 0; }
+      .abertura-pecas { justify-content: flex-start; }
+      .abertura-pecas svg { max-width: 84px; }
+      .det { grid-template-columns: 1fr; }
+      .det-foto { min-height: 220px; }
+      .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .prod-info { padding: 12px; }
+      .prod-fim { flex-direction: column; align-items: stretch; }
+      .marca { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap topo-inner">
+      <a class="marca" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-3 4-3 8 0 12 3-4 3-8 0-12z" fill="#1F3A93"/><path d="M16 15c-5-3-9-2-12 1 4 2 8 2 12-1zM16 15c5-3 9-2 12 1-4 2-8 2-12-1z" fill="#E9B8A4"/><path d="M16 15v14" stroke="#1F3A93" stroke-width="2"/></svg>
+        Ramo Cerâmica
+      </a>
+      <button class="btn-lista" type="button" id="abrir-lista">Minha lista <b id="contador">0</b></button>
+    </div>
+  </header>
+
+  <section class="abertura">
+    <div class="wrap abertura-inner">
+      <div>
+        <h1>Peças feitas à mão, uma a uma.</h1>
+        <p>Escolha as peças, monte sua lista e envie o pedido. A gente confirma disponibilidade e prazo pelo WhatsApp.</p>
+      </div>
+      <div class="abertura-pecas" id="abertura-pecas" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="filtros">
+      <label class="busca">
+        <span class="wx-sr" style="position:absolute;left:-9999px">Buscar peças</span>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" id="busca" placeholder="Buscar caneca, vaso, prato…" autocomplete="off">
+      </label>
+      <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+      <label><span style="position:absolute;left:-9999px">Ordenar</span>
+        <select class="ordem" id="ordem">
+          <option value="dest">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+        </select>
+      </label>
+    </div>
+    <p class="resultado" id="resultado" aria-live="polite"></p>
+    <ul class="grade" id="grade"></ul>
+  </main>
+
+  <footer>Ramo Cerâmica é uma marca fictícia, criada pela WOXEL DEV para demonstração. Preços ilustrativos.</footer>
+
+  <div class="janela" id="janela-det" hidden>
+    <div class="det" role="dialog" aria-modal="true" aria-labelledby="det-nome">
+      <div class="det-foto" id="det-foto"></div>
+      <div class="det-txt">
+        <span class="cat-nome" id="det-cat" style="color:var(--suave)"></span>
+        <h2 id="det-nome"></h2>
+        <span class="preco" id="det-preco"></span>
+        <p id="det-desc" style="margin:0"></p>
+        <div><strong style="font-size:14px">Esmalte</strong><div class="esmaltes" id="det-esmaltes" style="margin-top:8px"></div></div>
+        <div class="det-acoes">
+          <button class="primario" type="button" id="det-add">Adicionar à lista</button>
+          <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="janela" id="janela-lista" hidden>
+    <div class="lista-box" role="dialog" aria-modal="true" aria-labelledby="lista-t">
+      <div class="lista-topo"><h2 id="lista-t">Minha lista</h2><button class="fechar" type="button" data-fechar aria-label="Fechar">×</button></div>
+      <ul class="lista-itens" id="lista-itens"></ul>
+      <div class="lista-fim">
+        <p><span>Total estimado</span><span id="lista-total">R$ 0,00</span></p>
+        <button class="primario" type="button" id="enviar">Enviar pedido pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/config.js"></script>
+  <script src="../assets/demo.js"></script>
+  <script>
+  {
+    /* ---------- Peças desenhadas em SVG ---------- */
+    const formas = {
+      vaso: c => `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M38 8h24v10c0 6 18 16 18 44 0 30-14 50-30 50S20 92 20 62c0-28 18-38 18-44z" fill="${c}"/><path d="M38 8h24v6H38z" fill="#000" opacity=".12"/><path d="M30 50c4-14 10-20 12-22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".35"/></svg>`,
+      garrafa: c => `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M44 6h12v26c14 8 20 22 20 40 0 24-10 42-26 42S24 96 24 72c0-18 6-32 20-40z" fill="${c}"/><path d="M36 60c2-10 6-16 8-18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".35"/></svg>`,
+      caneca: c => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M78 40h10a16 16 0 0 1 0 32H78" stroke="${c}" stroke-width="10" fill="none"/><path d="M18 24h64v58c0 12-8 20-20 20H38c-12 0-20-8-20-20z" fill="${c}"/><ellipse cx="50" cy="24" rx="32" ry="6" fill="#000" opacity=".15"/><path d="M30 44v30" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3"/></svg>`,
+      prato: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="${c}"/><circle cx="60" cy="60" r="34" fill="#fff" opacity=".18"/><circle cx="60" cy="60" r="34" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/><path d="M28 40a40 40 0 0 1 22-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/></svg>`,
+      tigela: c => `<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="34" rx="50" ry="12" fill="#000" opacity=".12"/><path d="M10 34h100c0 30-22 50-50 50S10 64 10 34z" fill="${c}"/><rect x="44" y="82" width="32" height="8" rx="3" fill="${c}"/><path d="M24 46c4 12 12 20 22 24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".3"/></svg>`
+    };
+    const esmaltes = { cobalto: "#2F4FB5", argila: "#D99A82", areia: "#E8DCC4", musgo: "#6E8B4E", grafite: "#4A4E5A" };
+    const fundos = { cobalto: "#E6EBFA", argila: "#FBEDE7", areia: "#F7F2E8", musgo: "#EDF2E6", grafite: "#ECEDF1" };
+
+    /* ---------- Catálogo (valores ilustrativos) ---------- */
+    const produtos = [
+      { id: 1, nome: "Caneca Maré", cat: "Canecas", forma: "caneca", preco: 69, esm: ["cobalto", "areia", "grafite"], desc: "300 ml, esmalte brilhante, vai ao micro-ondas.", dest: 9 },
+      { id: 2, nome: "Caneca Duna", cat: "Canecas", forma: "caneca", preco: 64, esm: ["argila", "areia"], desc: "250 ml, acabamento fosco e alça larga.", dest: 6 },
+      { id: 3, nome: "Vaso Ramo Alto", cat: "Vasos", forma: "vaso", preco: 189, esm: ["cobalto", "musgo", "areia"], desc: "32 cm de altura, ideal para galhos secos.", dest: 10 },
+      { id: 4, nome: "Garrafa Ateliê", cat: "Vasos", forma: "garrafa", preco: 149, esm: ["argila", "grafite"], desc: "24 cm, gargalo estreito para uma flor só.", dest: 7 },
+      { id: 5, nome: "Prato Raso Azulejo", cat: "Mesa posta", forma: "prato", preco: 89, esm: ["cobalto", "areia"], desc: "27 cm de diâmetro, borda irregular feita à mão.", dest: 8 },
+      { id: 6, nome: "Prato de Sobremesa", cat: "Mesa posta", forma: "prato", preco: 59, esm: ["argila", "musgo", "areia"], desc: "20 cm de diâmetro.", dest: 5 },
+      { id: 7, nome: "Tigela Quintal", cat: "Mesa posta", forma: "tigela", preco: 74, esm: ["musgo", "grafite", "argila"], desc: "600 ml, para caldos, saladas e açaí.", dest: 4 },
+      { id: 8, nome: "Bowl Grande Duna", cat: "Mesa posta", forma: "tigela", preco: 129, esm: ["areia", "cobalto"], desc: "Para servir, 22 cm de diâmetro.", dest: 3 }
+    ];
+    const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const desenho = (p, e) => formas[p.forma](esmaltes[e || p.esm[0]]);
+
+    document.getElementById("abertura-pecas").innerHTML =
+      formas.vaso("#F8E6DE") + formas.caneca("#E9B8A4") + formas.garrafa("#FFFFFF");
+
+    /* ---------- Filtros ---------- */
+    const cats = ["Todos", ...new Set(produtos.map(p => p.cat))];
+    let catAtual = "Todos";
+    const elCats = document.getElementById("cats");
+    elCats.innerHTML = cats.map(c => `<button type="button" class="cat" aria-pressed="${c === catAtual}" data-cat="${c}">${c}</button>`).join("");
+    elCats.addEventListener("click", e => {
+      const b = e.target.closest("[data-cat]"); if (!b) return;
+      catAtual = b.dataset.cat;
+      elCats.querySelectorAll(".cat").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+    document.getElementById("busca").addEventListener("input", render);
+    document.getElementById("ordem").addEventListener("change", render);
+
+    /* ---------- Lista de pedido ---------- */
+    const lista = new Map(); // chave: id|esmalte
+    const naLista = id => [...lista.keys()].some(k => k.startsWith(id + "|"));
+
+    function render() {
+      const termo = document.getElementById("busca").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      const ord = document.getElementById("ordem").value;
+      let itens = produtos.filter(p => (catAtual === "Todos" || p.cat === catAtual) &&
+        (p.nome + " " + p.cat).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(termo));
+      itens.sort((a, b) => ord === "menor" ? a.preco - b.preco : ord === "maior" ? b.preco - a.preco : b.dest - a.dest);
+      document.getElementById("resultado").textContent = itens.length + (itens.length === 1 ? " peça encontrada" : " peças encontradas");
+      document.getElementById("grade").innerHTML = itens.length ? itens.map(p => `
+        <li class="prod">
+          <button class="prod-foto" type="button" data-ver="${p.id}" style="background:${fundos[p.esm[0]]}" aria-label="Ver detalhes de ${p.nome}">${desenho(p)}</button>
+          <div class="prod-info">
+            <span class="cat-nome">${p.cat}</span>
+            <h3>${p.nome}</h3>
+            <div class="prod-fim"><span class="preco">${brl(p.preco)}</span>
+              <button class="add" type="button" data-ver="${p.id}" data-na-lista="${naLista(p.id)}">${naLista(p.id) ? "Na lista" : "Escolher"}</button></div>
+          </div>
+        </li>`).join("") : '<li class="sem">Nenhuma peça encontrada. Tente outra palavra ou categoria.</li>';
+    }
+
+    /* ---------- Janelas ---------- */
+    const jDet = document.getElementById("janela-det"), jLista = document.getElementById("janela-lista");
+    let voltar = null, prodAtual = null, esmAtual = null;
+    function abrir(j) { voltar = document.activeElement; j.hidden = false; j.querySelector("button").focus(); }
+    function fecharJ(j) { j.hidden = true; if (voltar) voltar.focus(); }
+    [jDet, jLista].forEach(j => j.addEventListener("click", e => { if (e.target === j || e.target.closest("[data-fechar]")) fecharJ(j); }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".wx-modal").hidden) [jDet, jLista].forEach(j => { if (!j.hidden) fecharJ(j); }); });
+
+    function pintarDet() {
+      document.getElementById("det-foto").innerHTML = desenho(prodAtual, esmAtual);
+      document.getElementById("det-foto").style.background = fundos[esmAtual];
+      document.querySelectorAll(".esmalte").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.esm === esmAtual)));
+    }
+    document.addEventListener("click", e => {
+      const ver = e.target.closest("[data-ver]");
+      if (ver) {
+        prodAtual = produtos.find(p => p.id == ver.dataset.ver); esmAtual = prodAtual.esm[0];
+        document.getElementById("det-nome").textContent = prodAtual.nome;
+        document.getElementById("det-cat").textContent = prodAtual.cat;
+        document.getElementById("det-preco").textContent = brl(prodAtual.preco);
+        document.getElementById("det-desc").textContent = prodAtual.desc;
+        document.getElementById("det-esmaltes").innerHTML = prodAtual.esm.map(k =>
+          `<button type="button" class="esmalte" data-esm="${k}" style="background:${esmaltes[k]}" aria-label="Esmalte ${k}"></button>`).join("");
+        pintarDet(); abrir(jDet);
+      }
+      const esm = e.target.closest("[data-esm]");
+      if (esm) { esmAtual = esm.dataset.esm; pintarDet(); }
+      const rem = e.target.closest("[data-remover]");
+      if (rem) { lista.delete(rem.dataset.remover); atualizarLista(); render(); }
+    });
+
+    document.getElementById("det-add").addEventListener("click", () => {
+      const k = prodAtual.id + "|" + esmAtual;
+      lista.set(k, (lista.get(k) || 0) + 1);
+      atualizarLista(); render(); fecharJ(jDet);
+    });
+
+    function atualizarLista() {
+      let qtd = 0, total = 0;
+      const linhas = [...lista].map(([k, q]) => {
+        const [id, esm] = k.split("|"); const p = produtos.find(x => x.id == id);
+        qtd += q; total += q * p.preco;
+        return `<li><span class="mini" style="background:${fundos[esm]}">${desenho(p, esm)}</span>
+          <span class="n">${p.nome}<small>${q} × ${brl(p.preco)}, esmalte ${esm}</small></span>
+          <button class="remover" type="button" data-remover="${k}">Remover</button></li>`;
+      });
+      document.getElementById("contador").textContent = qtd;
+      document.getElementById("lista-total").textContent = brl(total);
+      document.getElementById("lista-itens").innerHTML = linhas.join("") ||
+        '<li style="display:block;color:var(--suave);padding:30px 0;text-align:center">Sua lista está vazia. Toque em uma peça para escolher.</li>';
+      document.getElementById("enviar").disabled = qtd === 0;
+      document.getElementById("enviar").style.opacity = qtd === 0 ? .5 : 1;
+    }
+    document.getElementById("abrir-lista").addEventListener("click", () => abrir(jLista));
+    document.getElementById("enviar").addEventListener("click", () => {
+      if (!lista.size) return;
+      WoxelDemo.aviso("Pedido de demonstração", "Nada foi enviado. No catálogo da sua empresa, este botão abre o seu WhatsApp com a lista de peças, esmaltes e quantidades já escrita.");
+    });
+
+    render(); atualizarLista();
+  }
+  </script>
+</body>
+</html>

@@ -71,7 +71,7 @@
   });
 
   /* ---------- Link ativo no menu ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".main-nav ul a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.main-nav ul a[href^="#"]'));
   var secoes = links.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
 
   if ("IntersectionObserver" in window) {
@@ -114,9 +114,18 @@
     limparHash();
   });
 
-  // se alguém abrir o site com um link do tipo site.com/#contato,
-  // vai até a seção e limpa o endereço
-  limparHash();
+  // se alguém chegar com um link do tipo site.com/#contato (por exemplo,
+  // vindo da página "Veja na prática"), vai até a seção e limpa o endereço
+  var hashInicial = window.location.hash.slice(1);
+  var alvoInicial = hashInicial && document.getElementById(decodeURIComponent(hashInicial));
+  if (alvoInicial) {
+    window.addEventListener("load", function () {
+      alvoInicial.scrollIntoView({ behavior: "auto", block: "start" });
+      limparHash();
+    });
+  } else {
+    limparHash();
+  }
 
   /* ---------- Ano no rodapé ---------- */
   var ano = document.getElementById("ano");

@@ -559,3 +559,41 @@ p { margin: 0; }
 
 /* seções recebem foco ao navegar pelo menu; sem contorno visual */
 section[tabindex="-1"]:focus { outline: none; }
+
+/* =========================================================
+   Veja na prática — seção da página inicial
+   ========================================================= */
+.pratica { padding-top: 0; }
+.pratica-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.pratica-card { display: flex; flex-direction: column; gap: .35rem; height: 100%; }
+.pratica-thumb {
+  display: block;
+  margin-bottom: .75rem;
+  padding-top: 14px;
+  border-radius: 10px;
+  background: var(--grafite);
+  border: 1px solid var(--linha);
+  overflow: hidden;
+  position: relative;
+  transition: border-color .25s var(--ease), transform .25s var(--ease);
+}
+/* barrinha de navegador da miniatura */
+.pratica-thumb::before {
+  content: ""; position: absolute; top: 5px; left: 8px;
+  width: 26px; height: 4px; border-radius: 2px;
+  background: radial-gradient(circle, #FF7900 2px, transparent 2.5px) 0 0 / 9px 4px repeat-x;
+  opacity: .8;
+}
+.pratica-thumb img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; }
+.pratica-card:hover .pratica-thumb { border-color: rgba(255,121,0,.6); transform: translateY(-3px); }
+.pratica-nome { color: var(--branco); font-weight: 600; font-size: 1.1rem; }
+.pratica-desc { font-size: .98rem; }
+.pratica-todos { margin-top: 2.5rem; }
+
+@media (max-width: 980px) { .pratica-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pratica-grid { grid-template-columns: 1fr; } .pratica-todos { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .pratica-card:hover .pratica-thumb { transform: none; } }

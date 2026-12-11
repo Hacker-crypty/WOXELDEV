@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-demo="Landing page">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luz Natural — Landing page (demonstração WOXEL DEV)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Modelo demonstrativo de landing page criado pela WOXEL DEV. Marca fictícia.">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/800.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <style>
+    /* Marca fictícia "Luz Natural": verde-petróleo, amarelo sol, coral */
+    :root {
+      --petroleo: #0E4448; --petroleo-2: #135B60; --sol: #FFD25A; --coral: #FF7A59;
+      --papel: #FFFFFF; --nevoa: #EEF6F5; --texto: #1C2B2D; --suave: #5B6C6E;
+      --f: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--papel); color: var(--texto); font: 400 17px/1.6 var(--f); -webkit-font-smoothing: antialiased; }
+    button, input { font: inherit; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+    h1, h2, h3 { margin: 0; letter-spacing: -.02em; }
+    .wrap { width: min(100% - 32px, 1120px); margin-inline: auto; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border: 0; border-radius: 999px; background: var(--sol); color: var(--petroleo); font-weight: 800; cursor: pointer; text-decoration: none; transition: transform .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-linha { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.4); }
+
+    /* Navegação */
+    .nav { position: sticky; top: var(--demo-bar); z-index: 20; background: var(--petroleo); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 19px; }
+    .logo svg { width: 30px; height: 30px; }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links button { border: 0; background: none; color: #cfe5e3; font-weight: 600; cursor: pointer; padding: 8px 0; }
+    .nav-links button:hover { color: #fff; }
+    .nav .btn { min-height: 42px; padding: 8px 18px; font-size: 15px; }
+
+    /* Hero */
+    .hero { background: var(--petroleo); color: #fff; padding: 40px 0 0; overflow: hidden; }
+    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: end; }
+    .hero-txt { padding-bottom: 70px; }
+    .selo { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(255,210,90,.14); color: var(--sol); font-size: 14px; font-weight: 600; }
+    .hero h1 { margin-top: 18px; font-size: clamp(38px, 5.4vw, 64px); line-height: 1.04; font-weight: 800; text-wrap: balance; }
+    .hero p { margin: 20px 0 0; max-width: 46ch; color: #cfe5e3; font-size: 19px; }
+    .hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-dados { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; color: #cfe5e3; font-size: 15px; }
+    .hero-dados b { color: #fff; }
+    .celular { width: min(100%, 360px); margin: 0 auto; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
+
+    /* Blocos */
+    .bloco { padding: clamp(64px, 8vw, 104px) 0; }
+    .titulo { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 800; max-width: 20ch; text-wrap: balance; }
+    .intro { margin: 14px 0 0; max-width: 56ch; color: var(--suave); }
+    .aprende { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 44px 0 0; padding: 0; list-style: none; }
+    .aprende li { padding: 26px; border-radius: 20px; background: var(--nevoa); }
+    .aprende svg { width: 44px; height: 44px; }
+    .aprende h3 { margin-top: 16px; font-size: 20px; }
+    .aprende p { margin: 8px 0 0; color: var(--suave); }
+
+    .modulos-bloco { background: var(--nevoa); }
+    .modulos { margin: 40px 0 0; padding: 0; list-style: none; counter-reset: m; display: grid; gap: 12px; }
+    .modulos li { counter-increment: m; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 20px 24px; background: var(--papel); border-radius: 18px; }
+    .modulos li::before { content: counter(m); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--petroleo); color: var(--sol); font-size: 22px; font-weight: 800; }
+    .modulos h3 { font-size: 19px; }
+    .modulos p { margin: 2px 0 0; color: var(--suave); font-size: 15px; }
+    .modulos .dur { color: var(--petroleo-2); font-weight: 600; font-size: 15px; white-space: nowrap; }
+
+    .publico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+    .publico div { padding: 28px; border-radius: 20px; border: 1.5px solid #d9e8e6; }
+    .publico h3 { font-size: 20px; }
+    .publico ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .publico li { padding-left: 30px; position: relative; }
+    .publico li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--sol); box-shadow: inset 0 0 0 5px var(--sol), inset 0 0 0 9px var(--petroleo); }
+    .publico .nao li::before { background: #f1d6cf; box-shadow: none; }
+
+    .prof { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 44px; align-items: center; }
+    .prof-foto { aspect-ratio: 1; border-radius: 28px; background: linear-gradient(160deg, var(--sol), var(--coral)); display: grid; place-items: center; }
+    .prof-foto svg { width: 60%; }
+    .prof p { color: var(--suave); }
+
+    .preco-bloco { background: var(--petroleo); color: #fff; }
+    .preco-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; }
+    .preco-bloco .titulo { color: #fff; }
+    .preco-bloco .intro { color: #cfe5e3; }
+    .plano { padding: 34px 32px; border-radius: 26px; background: var(--papel); color: var(--texto); }
+    .plano .de { color: var(--suave); font-size: 15px; }
+    .plano .valor { display: block; margin: 6px 0 2px; font-size: 46px; font-weight: 800; letter-spacing: -.03em; color: var(--petroleo); line-height: 1.1; }
+    .plano ul { margin: 22px 0 26px; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .plano li { padding-left: 28px; position: relative; }
+    .plano li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 14px; height: 8px; border-left: 3px solid var(--coral); border-bottom: 3px solid var(--coral); transform: rotate(-45deg); }
+    .plano .btn { width: 100%; background: var(--coral); color: #fff; }
+
+    .faq { margin-top: 36px; display: grid; gap: 10px; max-width: 820px; }
+    .faq details { border-radius: 16px; background: var(--nevoa); padding: 4px 22px; }
+    .faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--petroleo-2); transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq p { margin: 0 0 18px; color: var(--suave); }
+
+    .aviso-turma { margin-top: 56px; padding: 34px; border-radius: 26px; background: var(--sol); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; }
+    .aviso-turma h3 { font-size: 26px; color: var(--petroleo); }
+    .aviso-turma p { margin: 6px 0 0; color: #5a4a12; }
+    .form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .form input { flex: 1 1 180px; min-height: 52px; padding: 10px 18px; border: 0; border-radius: 999px; font-size: 16px; }
+    .form .btn { background: var(--petroleo); color: #fff; }
+
+    footer { padding: 30px 0 44px; color: var(--suave); font-size: 14px; text-align: center; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-inner, .preco-grid, .prof, .aviso-turma { grid-template-columns: 1fr; }
+      .hero-txt { padding-bottom: 10px; }
+      .aprende, .publico { grid-template-columns: 1fr; }
+      .prof-foto { width: 200px; }
+    }
+    @media (max-width: 560px) {
+      .modulos li { grid-template-columns: 48px minmax(0, 1fr); padding: 16px; }
+      .modulos li::before { width: 44px; height: 44px; font-size: 18px; }
+      .modulos .dur { grid-column: 2; }
+      .hero-acoes .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navegação">
+    <div class="wrap nav-inner">
+      <span class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#FFD25A"/><g stroke="#FFD25A" stroke-width="2.5" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M6 26l3-3M23 9l3-3"/></g></svg>
+        Luz Natural
+      </span>
+      <div class="nav-links">
+        <button type="button" data-ir="aprende">O curso</button>
+        <button type="button" data-ir="modulos">Módulos</button>
+        <button type="button" data-ir="investimento">Investimento</button>
+        <button type="button" data-ir="duvidas">Dúvidas</button>
+      </div>
+      <button class="btn" type="button" data-ir="investimento">Quero me inscrever</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-txt">
+        <span class="selo">Curso online, no seu ritmo</span>
+        <h1>Fotos profissionais com o celular que já está no seu bolso.</h1>
+        <p>Aprenda a usar a luz, o enquadramento e a edição para vender mais, divulgar seu trabalho ou guardar momentos com outra qualidade.</p>
+        <div class="hero-acoes">
+          <button class="btn" type="button" data-ir="investimento">Quero me inscrever</button>
+          <button class="btn btn-linha" type="button" data-ir="modulos">Ver os módulos</button>
+        </div>
+        <div class="hero-dados"><span><b>5</b> módulos</span><span><b>Acesso</b> por 12 meses</span><span><b>Certificado</b> de conclusão</span></div>
+      </div>
+      <svg class="celular" viewBox="0 0 300 476" aria-hidden="true">
+        <defs>
+          <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9F6B"/><stop offset=".55" stop-color="#FFD25A"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient>
+          <clipPath id="tela"><rect x="22" y="22" width="256" height="420" rx="26"/></clipPath>
+        </defs>
+        <rect x="8" y="8" width="284" height="460" rx="38" fill="#0a2f32"/>
+        <g clip-path="url(#tela)">
+          <rect x="22" y="22" width="256" height="420" fill="url(#ceu)"/>
+          <circle cx="190" cy="200" r="44" fill="#FFF4D0"/>
+          <path d="M22 260l60-50 50 36 46-44 100 70v170H22z" fill="#135B60"/>
+          <path d="M22 300l80-40 70 30 106-30v152H22z" fill="#0E4448"/>
+          <g stroke="#fff" stroke-opacity=".55" stroke-width="1"><path d="M107 22v420M193 22v420M22 162h256M22 302h256"/></g>
+          <rect x="22" y="22" width="256" height="40" fill="#000" opacity=".25"/>
+          <circle cx="150" cy="372" r="26" fill="#fff"/><circle cx="150" cy="372" r="20" fill="none" stroke="#0E4448" stroke-width="3"/>
+        </g>
+        <rect x="120" y="30" width="60" height="12" rx="6" fill="#0a2f32"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section class="bloco" id="aprende" aria-labelledby="t-aprende">
+      <div class="wrap">
+        <h2 class="titulo" id="t-aprende">O que você vai aprender</h2>
+        <p class="intro">Sem equipamento caro e sem termos complicados. Tudo é praticado com o celular, em casa ou no seu negócio.</p>
+        <ul class="aprende">
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#FFD25A"/><circle cx="22" cy="22" r="8" fill="#0E4448"/></svg>
+            <h3>Usar a luz a seu favor</h3><p>Janela, sol da tarde e sombra: como cada luz muda a foto e qual escolher.</p></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#FF7A59"/><path d="M15 2v40M29 2v40M2 15h40M2 29h40" stroke="#fff" stroke-width="2"/></svg>
+            <h3>Enquadrar com intenção</h3><p>Regra dos terços, ângulos e fundos que valorizam o que você quer mostrar.</p></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#135B60"/><path d="M10 30h24M10 22h16M10 14h20" stroke="#FFD25A" stroke-width="4" stroke-linecap="round"/></svg>
+            <h3>Editar em minutos</h3><p>Ajustes simples em aplicativos gratuitos para fotos com cara de profissional.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bloco modulos-bloco" id="modulos" aria-labelledby="t-mod">
+      <div class="wrap">
+        <h2 class="titulo" id="t-mod">Os módulos, na ordem em que você vai estudar</h2>
+        <ol class="modulos">
+          <li><div><h3>Conhecendo a câmera do seu celular</h3><p>Foco, exposição, modo retrato e grade.</p></div><span class="dur">35 min</span></li>
+          <li><div><h3>Luz natural na prática</h3><p>Exercícios em casa com janela e luz da tarde.</p></div><span class="dur">50 min</span></li>
+          <li><div><h3>Composição e enquadramento</h3><p>Como guiar o olhar de quem vê a foto.</p></div><span class="dur">45 min</span></li>
+          <li><div><h3>Fotos de produto e de comida</h3><p>Montando um cantinho de fotos com pouco dinheiro.</p></div><span class="dur">60 min</span></li>
+          <li><div><h3>Edição e publicação</h3><p>Do ajuste de cor ao post pronto para as redes.</p></div><span class="dur">40 min</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-pub">
+      <div class="wrap">
+        <h2 class="titulo" id="t-pub">Para quem é o curso</h2>
+        <div class="publico">
+          <div><h3>É para você se</h3><ul><li>Vende produtos e quer fotos melhores para o catálogo</li><li>Cuida das redes sociais do seu negócio</li><li>Quer aprender do zero, sem câmera profissional</li></ul></div>
+          <div class="nao"><h3>Talvez não seja se</h3><ul><li>Já trabalha com fotografia e domina edição avançada</li><li>Procura um curso sobre câmeras profissionais</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" style="padding-top:0" aria-labelledby="t-prof">
+      <div class="wrap prof">
+        <div class="prof-foto" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="18" fill="#0E4448"/><path d="M16 92c4-20 18-30 34-30s30 10 34 30z" fill="#0E4448"/></svg></div>
+        <div>
+          <h2 class="titulo" id="t-prof">Quem ensina</h2>
+          <p>Lia Moreno é a professora fictícia desta demonstração. Na landing page da sua empresa, este espaço apresenta você ou sua equipe: sua história, como você trabalha e por que o cliente pode confiar no que você ensina ou vende.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco preco-bloco" id="investimento" aria-labelledby="t-preco">
+      <div class="wrap preco-grid">
+        <div>
+          <h2 class="titulo" id="t-preco">Uma inscrição, acesso completo</h2>
+          <p class="intro">Assista quando quiser, quantas vezes quiser, pelo celular ou computador.</p>
+        </div>
+        <div class="plano">
+          <span class="de">Em até 12 vezes no cartão</span>
+          <strong class="valor">12x R$ 29,70</strong>
+          <span class="de">ou R$ 297,00 à vista no Pix</span>
+          <ul><li>5 módulos em vídeo</li><li>Exercícios práticos com correção</li><li>Acesso por 12 meses</li><li>Certificado de conclusão</li></ul>
+          <button class="btn" type="button" id="comprar">Quero me inscrever</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="duvidas" aria-labelledby="t-faq">
+      <div class="wrap">
+        <h2 class="titulo" id="t-faq">Dúvidas frequentes</h2>
+        <div class="faq">
+          <details><summary>Preciso de um celular específico?</summary><p>Não. Qualquer celular com câmera traseira funciona. As aulas mostram as funções em Android e iPhone.</p></details>
+          <details><summary>Por quanto tempo tenho acesso?</summary><p>Por 12 meses a partir da inscrição, incluindo atualizações das aulas.</p></details>
+          <details><summary>Posso pedir reembolso?</summary><p>Sim, em até 7 dias após a compra, conforme o Código de Defesa do Consumidor.</p></details>
+          <details><summary>Como recebo o certificado?</summary><p>Ao concluir os módulos, o certificado fica disponível para baixar na área do aluno.</p></details>
+        </div>
+
+        <div class="aviso-turma">
+          <div><h3>Prefere esperar a próxima turma?</h3><p>Deixe seu e-mail e avisamos quando abrir.</p></div>
+          <form class="form" data-aviso-titulo="Cadastro de demonstração" data-aviso="Nenhum e-mail foi guardado. Na landing page da sua empresa, este cadastro alimenta sua lista de contatos ou chega direto no seu e-mail.">
+            <label style="position:absolute;left:-9999px" for="email">Seu e-mail</label>
+            <input id="email" type="email" required placeholder="seu@email.com" autocomplete="email">
+            <button class="btn" type="submit">Avise-me</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Luz Natural é uma marca fictícia, criada pela WOXEL DEV para demonstração. Valores ilustrativos.</footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../assets/demo.js"></script>
+  <script>
+  {
+    // navegação interna sem "#" no endereço
+    const navH = () => document.querySelector(".nav").offsetHeight + (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--demo-bar")) || 0);
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-ir]"); if (!b) return;
+      const alvo = document.getElementById(b.dataset.ir);
+      window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - navH() + 1, behavior: "smooth" });
+    });
+    document.getElementById("comprar").addEventListener("click", () =>
+      WoxelDemo.aviso("Inscrição de demonstração", "Nenhuma cobrança foi feita. Na landing page da sua empresa, este botão leva para o pagamento seguro (cartão, Pix ou boleto) na plataforma que você escolher."));
+  }
+  </script>
+</body>
+</html>

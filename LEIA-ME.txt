@@ -22,3 +22,29 @@ PUBLICAÇÃO
   Não precisa de servidor especial nem de instalação.
   Depois de publicar, em index.html descomente a tag <link rel="canonical">
   e coloque o domínio oficial.
+
+PÁGINA "VEJA NA PRÁTICA" (modelos demonstrativos)
+  veja-na-pratica/index.html          Página com o visualizador (computador, tablet, celular)
+  veja-na-pratica/assets/pagina.js    Lista de modelos (nome, descrição, recursos)
+  veja-na-pratica/assets/pagina.css   Estilo da página
+  veja-na-pratica/assets/demo.js      Barra da WOXEL no topo de cada modelo e aviso de demonstração
+  veja-na-pratica/assets/demo.css     Estilo da barra e do aviso
+  veja-na-pratica/assets/miniaturas/  Miniaturas usadas na página inicial e nas abas
+  veja-na-pratica/landing-page/       Modelo: landing page (marca fictícia Luz Natural)
+  veja-na-pratica/catalogo-digital/   Modelo: catálogo digital (Ramo Cerâmica)
+  veja-na-pratica/cardapio-digital/   Modelo: cardápio digital (Brasa Alta)
+  veja-na-pratica/site-institucional/ Modelo: site institucional (Vale Moura Advocacia)
+
+  - Os modelos usam o WhatsApp de js/config.js no botão "Quero um site assim",
+    com a mensagem já dizendo qual modelo a pessoa viu.
+  - Pagamentos, envios e formulários dos modelos são simulados: nada é enviado.
+  - Os modelos têm "noindex" para o Google não mostrá-los como empresas reais.
+    A página "Veja na prática" é indexada normalmente.
+
+  NOVO MODELO
+  1. Crie uma pasta em veja-na-pratica/ com um index.html (copie um modelo
+     existente como base). Mantenha no <html> o atributo data-demo="Nome".
+  2. Adicione o modelo na lista MODELOS de veja-na-pratica/assets/pagina.js.
+  3. Coloque uma miniatura 800x500 em veja-na-pratica/assets/miniaturas/
+     com o mesmo nome da pasta (.webp).
+

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-demo="Cardápio digital">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brasa Alta — Cardápio digital (demonstração WOXEL DEV)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Modelo demonstrativo de cardápio digital criado pela WOXEL DEV. Marca fictícia.">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <style>
+    /* Marca fictícia "Brasa Alta": carvão, vermelho brasa, mostarda */
+    :root {
+      --carvao: #1d1a17; --brasa: #D7261E; --brasa-esc: #A9180F; --mostarda: #F4B400;
+      --papel: #FFFFFF; --areia: #F6F1EA; --texto: #3b3631; --suave: #7a726a;
+      --display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+      --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--areia); color: var(--texto); font: 400 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--mostarda); outline-offset: 2px; }
+    .wrap { width: min(100% - 32px, 980px); margin-inline: auto; }
+
+    /* Capa */
+    .capa { background: var(--carvao); color: #fff; position: relative; overflow: hidden; }
+    .capa::after { content: ""; position: absolute; right: -80px; top: -60px; width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(215,38,30,.55), transparent 65%); }
+    .capa-inner { position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; padding: 28px 0 26px; }
+    .selo { flex: none; width: 76px; height: 76px; border-radius: 50%; background: var(--brasa); display: grid; place-items: center;
+      font: 400 30px/1 var(--display); letter-spacing: .02em; color: #fff; box-shadow: 0 0 0 4px var(--carvao), 0 0 0 6px var(--mostarda); }
+    .capa h1 { margin: 0; font: 400 clamp(40px, 7vw, 64px)/.92 var(--display); letter-spacing: .01em; }
+    .capa p { margin: 6px 0 0; color: #d9d2ca; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 13px; font-weight: 600; }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: #39d353; }
+
+    /* Abas de categoria */
+    .abas { position: sticky; top: var(--demo-bar); z-index: 20; background: var(--papel); border-bottom: 1px solid #e8e0d6; }
+    .abas-inner { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+    .abas-inner::-webkit-scrollbar { display: none; }
+    .aba { flex: none; border: 0; background: transparent; padding: 9px 16px; border-radius: 999px; color: var(--texto); font-weight: 600; cursor: pointer; }
+    .aba[aria-current="true"] { background: var(--carvao); color: #fff; }
+
+    /* Itens */
+    main { padding: 8px 0 120px; }
+    .cat { padding-top: 26px; scroll-margin-top: calc(var(--demo-bar) + 64px); }
+    .cat h2 { margin: 0 0 12px; font: 400 34px/1 var(--display); color: var(--carvao); letter-spacing: .02em; }
+    .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+    .item { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; background: var(--papel); border-radius: 16px; border: 1px solid #efe7dc; }
+    .foto { width: 96px; height: 96px; border-radius: 12px; background: #FFF1DC; display: grid; place-items: center; }
+    .foto svg { width: 84px; height: 84px; }
+    .item h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--carvao); }
+    .item p { margin: 4px 0 8px; font-size: 14px; color: var(--suave); line-height: 1.4; }
+    .linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .preco { font-weight: 800; color: var(--carvao); white-space: nowrap; }
+    .tag { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 6px; background: var(--mostarda); color: var(--carvao); font-size: 11px; font-weight: 800; vertical-align: 2px; }
+    .add { min-width: 44px; height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--brasa); color: #fff; font-weight: 800; cursor: pointer; transition: background .15s; }
+    .add:hover { background: var(--brasa-esc); }
+    .add.ok { background: #2f9e44; }
+
+    /* Barra do pedido */
+    .barra-pedido { position: fixed; left: 50%; bottom: 16px; z-index: 30; transform: translateX(-50%) translateY(140%);
+      width: min(100% - 32px, 520px); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 12px 12px 18px; border: 0; border-radius: 16px; background: var(--carvao); color: #fff; cursor: pointer;
+      box-shadow: 0 18px 40px -12px rgba(29,26,23,.6); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+    .barra-pedido.mostrar { transform: translateX(-50%); }
+    .barra-pedido strong { background: var(--brasa); padding: 10px 14px; border-radius: 10px; white-space: nowrap; }
+    .qtd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--mostarda); color: var(--carvao); font-size: 13px; font-weight: 800; }
+
+    /* Gaveta do pedido */
+    .gaveta { position: fixed; inset: 0; z-index: 40; display: flex; justify-content: flex-end; background: rgba(29,26,23,.45); }
+    .gaveta[hidden] { display: none; }
+    .gaveta-box { width: min(100%, 420px); height: 100%; background: var(--papel); display: flex; flex-direction: column; padding-top: var(--demo-bar); animation: entra .25s ease-out; }
+    @keyframes entra { from { transform: translateX(40px); opacity: .4; } }
+    .gaveta-topo { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid #eee; }
+    .gaveta-topo h2 { margin: 0; font: 400 32px/1 var(--display); color: var(--carvao); }
+    .fechar { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--areia); cursor: pointer; font-size: 22px; }
+    .gaveta-itens { flex: 1; overflow-y: auto; padding: 8px 20px; margin: 0; list-style: none; }
+    .gaveta-itens li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1ece5; }
+    .gaveta-itens .nome { flex: 1; font-weight: 600; }
+    .gaveta-itens .valor { font-weight: 800; white-space: nowrap; }
+    .stepper { display: inline-flex; align-items: center; border: 1px solid #e5dcd0; border-radius: 10px; }
+    .stepper button { width: 34px; height: 34px; border: 0; background: transparent; cursor: pointer; font-size: 18px; color: var(--brasa); }
+    .stepper span { min-width: 22px; text-align: center; font-weight: 700; }
+    .vazio { padding: 40px 0; text-align: center; color: var(--suave); }
+    .gaveta-fim { padding: 16px 20px 22px; border-top: 1px solid #eee; background: var(--areia); }
+    .soma { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--suave); }
+    .soma.total { color: var(--carvao); font-weight: 800; font-size: 18px; margin-bottom: 14px; }
+    .finalizar { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: var(--brasa); color: #fff; font-weight: 800; font-size: 16px; cursor: pointer; }
+    .finalizar:disabled { opacity: .45; cursor: not-allowed; }
+
+    footer { padding: 26px 0 40px; text-align: center; color: var(--suave); font-size: 14px; }
+
+    @media (max-width: 720px) {
+      .lista { grid-template-columns: minmax(0, 1fr); }
+      .selo { width: 60px; height: 60px; font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="capa">
+    <div class="wrap capa-inner">
+      <div class="selo" aria-hidden="true">BA</div>
+      <div>
+        <h1>Brasa Alta</h1>
+        <p>Hambúrguer artesanal na brasa</p>
+        <div class="chips">
+          <span class="chip"><span class="dot"></span>Aberto agora</span>
+          <span class="chip">Entrega em 30 a 45 min</span>
+          <span class="chip">Retirada no balcão</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="abas" aria-label="Categorias do cardápio">
+    <div class="wrap abas-inner" id="abas"></div>
+  </nav>
+
+  <main class="wrap" id="cardapio"></main>
+
+  <footer>Brasa Alta é uma marca fictícia, criada pela WOXEL DEV para demonstração.</footer>
+
+  <button class="barra-pedido" id="barra" type="button" aria-controls="gaveta">
+    <span><span class="qtd" id="barra-qtd">0</span>Ver pedido</span>
+    <strong id="barra-total">R$ 0,00</strong>
+  </button>
+
+  <div class="gaveta" id="gaveta" hidden>
+    <div class="gaveta-box" role="dialog" aria-modal="true" aria-labelledby="gaveta-t">
+      <div class="gaveta-topo">
+        <h2 id="gaveta-t">Seu pedido</h2>
+        <button class="fechar" type="button" id="fechar" aria-label="Fechar pedido">×</button>
+      </div>
+      <ul class="gaveta-itens" id="itens"></ul>
+      <div class="gaveta-fim">
+        <div class="soma"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+        <div class="soma"><span>Entrega</span><span>Calculada no endereço</span></div>
+        <div class="soma total"><span>Total</span><span id="total">R$ 0,00</span></div>
+        <button class="finalizar" id="finalizar" type="button">Finalizar pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/config.js"></script>
+  <script src="../assets/demo.js"></script>
+  <script>
+  {
+    /* ---------- Ilustrações (SVG) ---------- */
+    const svg = {
+      burger: (queijo = true, extra = "") => `<svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M14 46c0-17 16-28 36-28s36 11 36 28z" fill="#E8A13A"/><path d="M22 34c4-7 14-12 28-12" stroke="#F6C878" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g fill="#FFF3D6"><ellipse cx="38" cy="30" rx="2" ry="1.2"/><ellipse cx="54" cy="26" rx="2" ry="1.2"/><ellipse cx="64" cy="33" rx="2" ry="1.2"/><ellipse cx="46" cy="37" rx="2" ry="1.2"/></g>
+        <path d="M12 50q8-6 14 0t14 0 14 0 14 0 14 0 14 0" stroke="#4FA43A" stroke-width="6" fill="none" stroke-linecap="round"/>
+        ${extra}
+        ${queijo ? '<path d="M14 56h72l-8 10-6-6-8 8-8-8-8 8-8-8-6 6z" fill="#F4B400"/>' : ''}
+        <rect x="12" y="58" width="76" height="14" rx="7" fill="#5A2E1B"/>
+        <path d="M14 76h72c0 8-8 12-16 12H30c-8 0-16-4-16-12z" fill="#E0962F"/></svg>`,
+      batata: () => `<svg viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="#F7C548" stroke="#E0A422" stroke-width="1.5"><rect x="30" y="14" width="8" height="44" rx="2" transform="rotate(-10 34 36)"/><rect x="42" y="10" width="8" height="48" rx="2"/><rect x="54" y="12" width="8" height="46" rx="2" transform="rotate(8 58 35)"/><rect x="64" y="18" width="8" height="40" rx="2" transform="rotate(16 68 38)"/><rect x="36" y="20" width="8" height="40" rx="2" transform="rotate(4 40 40)"/></g>
+        <path d="M24 44h52l-7 44H31z" fill="#D7261E"/><path d="M24 44h52l-2 10H26z" fill="#A9180F"/><circle cx="50" cy="70" r="8" fill="#fff" opacity=".9"/></svg>`,
+      bebida: (cor = "#7A2E12") => `<svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="56" y="6" width="5" height="30" rx="2" fill="#D7261E" transform="rotate(12 58 21)"/>
+        <path d="M28 26h44l-6 64H34z" fill="${cor}"/><path d="M28 26h44l-1 10H29z" fill="#fff" opacity=".85"/>
+        <g fill="#fff" opacity=".35"><circle cx="44" cy="52" r="3"/><circle cx="56" cy="64" r="2"/><circle cx="47" cy="74" r="2.5"/></g>
+        <path d="M24 22h52v6H24z" fill="#1d1a17"/></svg>`,
+      shake: (cor = "#F3A6B6") => `<svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M30 34c0-14 40-14 40 0z" fill="#fff"/><circle cx="50" cy="18" r="6" fill="#D7261E"/><path d="M50 12q4-8 10-8" stroke="#4FA43A" stroke-width="2" fill="none"/>
+        <path d="M28 34h44l-7 56H35z" fill="${cor}"/><path d="M33 50h34" stroke="#fff" stroke-width="3" opacity=".5"/></svg>`,
+      brownie: () => `<svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M16 50l34-16 34 16-34 16z" fill="#6B3A22"/><path d="M16 50v16l34 16V66z" fill="#4A2616"/><path d="M84 50v16L50 82V66z" fill="#5A2E1B"/>
+        <path d="M34 42c6 4 10-2 16 2s12-2 16 2" stroke="#3A1C0F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="50" cy="40" rx="12" ry="6" fill="#FFF7E8"/><circle cx="50" cy="35" r="4" fill="#D7261E"/></svg>`
+    };
+    const bacon = '<path d="M14 54q9-5 18 0t18 0 18 0 18 0" stroke="#B5462A" stroke-width="5" fill="none" stroke-linecap="round"/>';
+
+    /* ---------- Cardápio (valores fictícios) ---------- */
+    const cardapio = [
+      { cat: "Burgers", itens: [
+        { id: "classico", nome: "Clássico na Brasa", desc: "Blend 160 g, queijo prato, alface, tomate e molho da casa.", preco: 32.9, img: svg.burger(), tag: "Mais pedido" },
+        { id: "bacon", nome: "Bacon Defumado", desc: "Blend 160 g, cheddar, bacon crocante e cebola caramelizada.", preco: 38.9, img: svg.burger(true, bacon) },
+        { id: "duplo", nome: "Duplo Alto", desc: "Dois blends de 120 g, dois queijos e picles da casa.", preco: 44.9, img: svg.burger(true, '<rect x="12" y="50" width="76" height="8" rx="4" fill="#5A2E1B"/>') },
+        { id: "veg", nome: "Grão na Brasa", desc: "Hambúrguer de grão-de-bico, rúcula, tomate assado e maionese verde.", preco: 34.9, img: svg.burger(false), tag: "Vegetariano" }
+      ]},
+      { cat: "Acompanhamentos", itens: [
+        { id: "fritas", nome: "Fritas da Casa", desc: "Porção individual com sal de alecrim.", preco: 16.9, img: svg.batata() },
+        { id: "fritas-ch", nome: "Fritas com Cheddar e Bacon", desc: "Porção para dividir, cheddar cremoso e bacon.", preco: 27.9, img: svg.batata() }
+      ]},
+      { cat: "Bebidas", itens: [
+        { id: "refri", nome: "Refrigerante lata", desc: "350 ml, vários sabores.", preco: 7.5, img: svg.bebida() },
+        { id: "suco", nome: "Suco natural", desc: "500 ml, laranja ou limão.", preco: 11.9, img: svg.bebida("#F59E0B") },
+        { id: "shake", nome: "Milkshake de morango", desc: "400 ml, com chantilly.", preco: 19.9, img: svg.shake() }
+      ]},
+      { cat: "Sobremesas", itens: [
+        { id: "brownie", nome: "Brownie com sorvete", desc: "Brownie quente, bola de creme e calda de chocolate.", preco: 18.9, img: svg.brownie() }
+      ]}
+    ];
+
+    const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\W+/g, "-");
+    const porId = {};
+    cardapio.forEach(c => c.itens.forEach(i => porId[i.id] = i));
+
+    document.getElementById("abas").innerHTML = cardapio.map((c, n) =>
+      `<button class="aba" type="button" data-alvo="${slug(c.cat)}" ${n === 0 ? 'aria-current="true"' : ''}>${c.cat}</button>`).join("");
+
+    document.getElementById("cardapio").innerHTML = cardapio.map(c => `
+      <section class="cat" id="${slug(c.cat)}" aria-labelledby="t-${slug(c.cat)}">
+        <h2 id="t-${slug(c.cat)}">${c.cat}</h2>
+        <ul class="lista">${c.itens.map(i => `
+          <li class="item">
+            <div class="foto">${i.img}</div>
+            <div>
+              <h3>${i.nome}${i.tag ? `<span class="tag">${i.tag}</span>` : ""}</h3>
+              <p>${i.desc}</p>
+              <div class="linha"><span class="preco">${brl(i.preco)}</span>
+                <button class="add" type="button" data-add="${i.id}" aria-label="Adicionar ${i.nome}">+ Adicionar</button></div>
+            </div>
+          </li>`).join("")}
+        </ul>
+      </section>`).join("");
+
+    /* ---------- Abas ---------- */
+    const abas = [...document.querySelectorAll(".aba")];
+    abas.forEach(a => a.addEventListener("click", () => {
+      document.getElementById(a.dataset.alvo).scrollIntoView({ behavior: "smooth" });
+    }));
+    const obsAbas = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) abas.forEach(a => a.setAttribute("aria-current", String(a.dataset.alvo === e.target.id)));
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll(".cat").forEach(s => obsAbas.observe(s));
+
+    /* ---------- Pedido ---------- */
+    const pedido = {};
+    const barra = document.getElementById("barra"), gaveta = document.getElementById("gaveta");
+
+    function atualizar() {
+      const ids = Object.keys(pedido);
+      const qtd = ids.reduce((s, id) => s + pedido[id], 0);
+      const total = ids.reduce((s, id) => s + pedido[id] * porId[id].preco, 0);
+      document.getElementById("barra-qtd").textContent = qtd;
+      document.getElementById("barra-total").textContent = brl(total);
+      document.getElementById("subtotal").textContent = brl(total);
+      document.getElementById("total").textContent = brl(total);
+      barra.classList.toggle("mostrar", qtd > 0);
+      document.getElementById("finalizar").disabled = qtd === 0;
+      document.getElementById("itens").innerHTML = qtd === 0
+        ? '<li class="vazio">Seu pedido está vazio. Escolha algo no cardápio.</li>'
+        : ids.map(id => `<li><span class="nome">${porId[id].nome}</span>
+            <span class="stepper"><button type="button" data-menos="${id}" aria-label="Remover um">−</button><span>${pedido[id]}</span><button type="button" data-mais="${id}" aria-label="Adicionar mais um">+</button></span>
+            <span class="valor">${brl(pedido[id] * porId[id].preco)}</span></li>`).join("");
+    }
+
+    document.addEventListener("click", e => {
+      const add = e.target.closest("[data-add]"), mais = e.target.closest("[data-mais]"), menos = e.target.closest("[data-menos]");
+      if (add) {
+        const id = add.dataset.add; pedido[id] = (pedido[id] || 0) + 1; atualizar();
+        add.classList.add("ok"); add.textContent = "Adicionado";
+        setTimeout(() => { add.classList.remove("ok"); add.textContent = "+ Adicionar"; }, 900);
+      }
+      if (mais) { pedido[mais.dataset.mais]++; atualizar(); }
+      if (menos) { const id = menos.dataset.menos; if (--pedido[id] <= 0) delete pedido[id]; atualizar(); }
+    });
+
+    function abrirGaveta() { gaveta.hidden = false; document.getElementById("fechar").focus(); }
+    function fecharGaveta() { gaveta.hidden = true; barra.focus(); }
+    barra.addEventListener("click", abrirGaveta);
+    document.getElementById("fechar").addEventListener("click", fecharGaveta);
+    gaveta.addEventListener("click", e => { if (e.target === gaveta) fecharGaveta(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !gaveta.hidden && document.querySelector(".wx-modal").hidden) fecharGaveta(); });
+    document.getElementById("finalizar").addEventListener("click", () =>
+      WoxelDemo.aviso("Pedido de demonstração", "Nenhum pedido foi enviado. No cardápio da sua empresa, o pedido chega pronto no seu WhatsApp ou painel, com endereço, forma de pagamento e taxa de entrega."));
+
+    atualizar();
+  }
+  </script>
+</body>
+</html>

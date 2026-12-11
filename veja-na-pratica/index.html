@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veja na prática — Modelos de sites | WOXEL DEV</title>
+  <meta name="description" content="Navegue por modelos de landing page, catálogo digital, cardápio digital e site institucional criados pela WOXEL DEV e veja como cada um funciona no computador, tablet e celular.">
+  <meta name="theme-color" content="#080808">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="WOXEL DEV">
+  <meta property="og:title" content="Veja na prática — Modelos de sites da WOXEL DEV">
+  <meta property="og:description" content="Landing page, catálogo digital, cardápio digital e site institucional para você navegar e testar.">
+
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="assets/pagina.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="WOXEL DEV — página inicial">
+        <img src="../assets/logo.png" alt="" width="34" height="37">
+        <span class="brand-name">WOXEL <span>DEV</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../index.html#sobre">Sobre nós</a></li>
+          <li><a href="../index.html#servicos">Serviços</a></li>
+          <li><a href="index.html" class="is-active" aria-current="page">Veja na prática</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+        </ul>
+        <a href="../index.html#contato" class="btn btn-primary btn-sm">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ ABERTURA ============ -->
+    <section class="vp-abertura" aria-labelledby="vp-titulo">
+      <div class="container">
+        <h1 id="vp-titulo">Veja na prática</h1>
+        <p class="vp-sub">Escolha um modelo e navegue como se fosse o seu cliente. Troque entre computador, tablet e celular para ver como o site se adapta a cada tela.</p>
+        <p class="vp-nota">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+          As marcas são fictícias, criadas pela WOXEL DEV. Pagamentos, envios e cadastros são apenas simulados.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ VISUALIZADOR ============ -->
+    <section class="vp-visualizador" aria-label="Visualizador de modelos">
+      <div class="container">
+        <div class="vp-controles">
+          <div class="vp-modelos" role="tablist" aria-label="Modelos" id="vp-modelos"></div>
+          <div class="vp-telas" role="group" aria-label="Tamanho da tela" id="vp-telas">
+            <button type="button" data-tela="computador" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>
+              <span>Computador</span>
+            </button>
+            <button type="button" data-tela="tablet" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>
+              <span>Tablet</span>
+            </button>
+            <button type="button" data-tela="celular" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
+              <span>Celular</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="vp-palco" id="vp-palco">
+          <div class="vp-aparelho" id="vp-aparelho" data-tela="computador">
+            <div class="vp-navegador" aria-hidden="true">
+              <span class="vp-bolinhas"><i></i><i></i><i></i></span>
+              <span class="vp-endereco" id="vp-endereco">suaempresa.com.br</span>
+            </div>
+            <div class="vp-tela" id="vp-tela">
+              <iframe id="vp-iframe" title="Pré-visualização do modelo" src="landing-page/index.html"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="vp-info" id="vp-info" role="tabpanel" aria-live="polite">
+          <div>
+            <h2 id="vp-nome">Landing page</h2>
+            <p id="vp-desc"></p>
+          </div>
+          <div>
+            <h3>Ideal para</h3>
+            <p id="vp-ideal"></p>
+            <h3>Neste modelo você pode testar</h3>
+            <ul id="vp-recursos"></ul>
+          </div>
+          <div class="vp-acoes">
+            <a class="btn btn-primary" id="vp-cta" href="../index.html#contato">Quero um site assim</a>
+            <a class="btn btn-ghost" id="vp-abrir" href="landing-page/index.html">Abrir em tela cheia</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAMADA ============ -->
+    <section class="cta" aria-labelledby="vp-cta-titulo">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-voxels" aria-hidden="true"></div>
+          <h2 id="vp-cta-titulo">Não encontrou o modelo do seu negócio?</h2>
+          <p>Estes modelos são só o começo. Cada projeto da WOXEL DEV é feito sob medida, com a identidade e as funções que a sua empresa precisa.</p>
+          <a href="../index.html#contato" class="btn btn-primary btn-lg">Fale com a WOXEL DEV</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand" aria-label="WOXEL DEV — página inicial">
+          <img src="../assets/logo.png" alt="" width="34" height="37" loading="lazy">
+          <span class="brand-name">WOXEL <span>DEV</span></span>
+        </a>
+        <p>Desenvolvimento web sob medida: sites, sistemas e soluções digitais para negócios que querem crescer.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Rodapé">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../index.html#sobre">Sobre nós</a></li>
+          <li><a href="../index.html#servicos">Serviços</a></li>
+          <li><a href="index.html">Veja na prática</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <h3>Redes sociais</h3>
+        <ul>
+          <li><a data-contato="instagram" href="../index.html#contato">Instagram</a></li>
+          <li><a data-contato="whatsapp" href="../index.html#contato">WhatsApp</a></li>
+          <li><a data-contato="email" href="../index.html#contato">E-mail</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="ano">2026</span> WOXEL DEV. Todos os direitos reservados.</p>
+      <p class="footer-motto">WOXEL DEV — Juntos pelo futuro.</p>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js" defer></script>
+  <script src="assets/pagina.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* =========================================================
+   WOXEL DEV — Moldura comum das demonstrações
+   (barra superior, aviso de demonstração)
+   ========================================================= */
+
+:root { --demo-bar: 56px; }
+html.demo-framed { --demo-bar: 0px; }
+
+body { padding-top: var(--demo-bar); }
+
+.wx-bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 9999;
+  height: var(--demo-bar);
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 max(16px, 2.5vw);
+  background: #080808;
+  border-bottom: 1px solid rgba(255,121,0,.35);
+  font: 500 14px/1.2 "Figtree", "Segoe UI", system-ui, sans-serif;
+  color: #BDBDBD;
+}
+.wx-bar a { color: inherit; text-decoration: none; }
+.wx-bar-brand { display: inline-flex; align-items: center; gap: .55rem; color: #fff; font-weight: 700; white-space: nowrap; }
+.wx-bar-brand img { height: 28px; width: auto; }
+.wx-bar-brand b { color: #FF7900; font-weight: 600; }
+.wx-bar-label {
+  padding: .3rem .65rem; border-radius: 999px;
+  background: rgba(255,121,0,.12); color: #FFB574;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.wx-bar-spacer { flex: 1; }
+.wx-bar-back { padding: .5rem .25rem; white-space: nowrap; }
+.wx-bar-back:hover { color: #fff; }
+.wx-bar-cta {
+  display: inline-flex; align-items: center; min-height: 38px;
+  padding: .5rem 1rem; border-radius: 6px;
+  background: #FF7900; color: #080808 !important; font-weight: 700; white-space: nowrap;
+}
+.wx-bar-cta:hover { background: #FF8F2B; }
+.wx-bar :focus-visible, .wx-modal :focus-visible { outline: 2px solid #FF7900; outline-offset: 2px; }
+html.demo-framed .wx-bar { display: none; }
+
+@media (max-width: 720px) {
+  .wx-bar-label, .wx-bar-brand span { display: none; }
+  .wx-bar { gap: .75rem; }
+  .wx-bar-back { font-size: 13px; }
+  .wx-bar-cta { padding: .45rem .8rem; font-size: 13px; }
+}
+
+/* Aviso "isto é uma demonstração" */
+.wx-modal {
+  position: fixed; inset: 0; z-index: 10000;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(8,8,8,.62);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  font: 400 16px/1.55 "Figtree", "Segoe UI", system-ui, sans-serif;
+  animation: wx-fade .2s ease-out;
+}
+.wx-modal[hidden] { display: none; }
+.wx-modal-box {
+  width: min(100%, 440px);
+  padding: 28px 26px 24px;
+  background: #161616; color: #BDBDBD;
+  border: 1px solid rgba(255,255,255,.1);
+  border-top: 3px solid #FF7900;
+  border-radius: 14px;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.7);
+}
+.wx-modal-box img { height: 40px; width: auto; margin-bottom: 14px; }
+.wx-modal-box h2 { margin: 0 0 8px; color: #fff; font: 700 20px/1.25 "Unbounded", "Segoe UI", sans-serif; letter-spacing: -.01em; }
+.wx-modal-box p { margin: 0; }
+.wx-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.wx-modal-actions a, .wx-modal-actions button {
+  flex: 1 1 auto; min-height: 46px; padding: 10px 16px; border-radius: 6px;
+  font: 600 15px/1.2 "Figtree", "Segoe UI", sans-serif; cursor: pointer; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.wx-modal-actions a { background: #FF7900; color: #080808; border: 0; }
+.wx-modal-actions button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.22); }
+@keyframes wx-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wx-modal { animation: none; } }
