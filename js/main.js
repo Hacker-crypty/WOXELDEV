@@ -87,6 +87,37 @@
     secoes.forEach(function (s) { obs.observe(s); });
   }
 
+  /* ---------- Rolagem suave sem "#secao" na URL ---------- */
+  function limparHash() {
+    if (window.location.hash && window.history && history.replaceState) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var id = link.getAttribute("href").slice(1);
+    if (!id) return;
+    var alvo = document.getElementById(id);
+    if (!alvo) return;
+
+    e.preventDefault();
+    if (id === "inicio" || id === "topo") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    // leva o foco do teclado para a seção, sem pular a rolagem
+    if (!alvo.hasAttribute("tabindex")) alvo.setAttribute("tabindex", "-1");
+    alvo.focus({ preventScroll: true });
+    limparHash();
+  });
+
+  // se alguém abrir o site com um link do tipo site.com/#contato,
+  // vai até a seção e limpa o endereço
+  limparHash();
+
   /* ---------- Ano no rodapé ---------- */
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = new Date().getFullYear();

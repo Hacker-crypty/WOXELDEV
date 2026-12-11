@@ -556,3 +556,6 @@ p { margin: 0; }
   .code-chip { opacity: 1; }
   .ldrop { animation: none; }
 }
+
+/* seções recebem foco ao navegar pelo menu; sem contorno visual */
+section[tabindex="-1"]:focus { outline: none; }
